@@ -3,7 +3,7 @@ Contributors: donncha, ice9js, cgastrell, digitalwaveride, jcheringer
 Tags: polls, vote, polling, surveys, rating
 Requires at least: 5.5
 Requires PHP: 5.6
-Tested up to: 7.0
+Tested up to: 7.2
 Stable tag: 3.1.8
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.txt
