@@ -3462,7 +3462,7 @@ class WP_Polldaddy {
 				$rating_updated = true;
 				break;
 
-			case 'pages';
+			case 'pages':
 				if ( isset( $_POST[ 'pd_show_pages' ] ) && (int) $_POST[ 'pd_show_pages' ] == 1 )
 					$show_pages = get_option( 'pd-rating-pages-id' );
 
