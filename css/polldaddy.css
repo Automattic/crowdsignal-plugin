@@ -263,6 +263,32 @@ h2#polldaddy-header, h2#poll-list-header {
 	}
 }
 
+/*
+ * Screens rendered directly inside .cs-wrapper (poll edit, create,
+ * results and styles) are not .cs-wrapper-row children, so they miss
+ * the row padding above and crash into the admin menu and browser
+ * edge because #manage-polls pulls the wrap out with negative
+ * margins for the full-bleed dashboard. Give them the same padding.
+ */
+.cs-dashboard__crowdsignal_polls_wrap .cs-wrapper > h2,
+.cs-dashboard__crowdsignal_polls_wrap .cs-wrapper > h3,
+.cs-dashboard__crowdsignal_polls_wrap .cs-wrapper > form,
+.cs-dashboard__crowdsignal_polls_wrap .cs-wrapper > table {
+	box-sizing: border-box;
+	padding-left: 48px;
+	padding-right: 48px;
+}
+
+@media (max-width: 1280px) {
+	.cs-dashboard__crowdsignal_polls_wrap .cs-wrapper > h2,
+	.cs-dashboard__crowdsignal_polls_wrap .cs-wrapper > h3,
+	.cs-dashboard__crowdsignal_polls_wrap .cs-wrapper > form,
+	.cs-dashboard__crowdsignal_polls_wrap .cs-wrapper > table {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+}
+
 
 /* landing page */
 .crowdsignal-landing__hero {
