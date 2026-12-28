@@ -127,7 +127,36 @@ CONTAINER;
 				$item_id = is_page() ? '_page_' . $post->ID : '_post_' . $post->ID;
 			}
 
-			if ( empty( $title ) && $post ) {
+			if ( ! $post && ( empty( $unique_id ) || empty( $item_id ) ) ) {
+			$queried_object    = get_queried_object();
+			$derived_unique_id = 'wp-site-' . get_current_blog_id();
+			$derived_item_id   = '_site_' . get_current_blog_id();
+
+			if ( $queried_object instanceof WP_Post ) {
+				$is_page           = 'page' === $queried_object->post_type;
+				$derived_unique_id = $is_page ? 'wp-page-' . $queried_object->ID : 'wp-post-' . $queried_object->ID;
+				$derived_item_id   = $is_page ? '_page_' . $queried_object->ID : '_post_' . $queried_object->ID;
+			} elseif ( $queried_object instanceof WP_Term ) {
+				$derived_unique_id = 'wp-term-' . $queried_object->term_id;
+				$derived_item_id   = '_term_' . $queried_object->term_id;
+			} elseif ( $queried_object instanceof WP_User ) {
+				$derived_unique_id = 'wp-user-' . $queried_object->ID;
+				$derived_item_id   = '_user_' . $queried_object->ID;
+			} elseif ( $queried_object instanceof WP_Post_Type ) {
+				$derived_unique_id = 'wp-post-type-' . $queried_object->name;
+				$derived_item_id   = '_post_type_' . $queried_object->name;
+			}
+
+			if ( empty( $unique_id ) ) {
+				$unique_id = $derived_unique_id;
+			}
+
+			if ( empty( $item_id ) ) {
+				$item_id = $derived_item_id;
+			}
+		}
+
+		if ( empty( $title ) && $post ) {
 				$title = apply_filters( 'the_title', $post->post_title );
 			}
 
